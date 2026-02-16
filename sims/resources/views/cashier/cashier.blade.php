@@ -1,29 +1,110 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Cashier POS - CaféEase') }}
-        </h2>
-    </x-slot>
+@extends('layouts.app')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="md:col-span-2 p-6 bg-white shadow sm:rounded-lg">
-                <h3 class="text-lg font-medium mb-4">Menu Items</h3>
-                <div class="grid grid-cols-3 gap-4">
-                    <div class="p-4 border rounded text-center cursor-pointer hover:bg-gray-50">
-                        <p class="font-bold">Brewed Coffee</p>
-                        <p class="text-sm text-gray-500">₱ 85.00</p>
-                    </div>
-                </div>
+@section('title', 'Cashier Dashboard - CaféEase')
+
+@section('content')
+<div class="container-fluid py-4">
+    <!-- Header -->
+    <div class="dashboard-header">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <h1><i class="fas fa-cash-register me-2"></i>Cashier Dashboard</h1>
+                <p class="mb-0">Welcome, {{ auth()->user()->name }}! Manage transactions and checkout</p>
             </div>
-
-            <div class="p-6 bg-white shadow sm:rounded-lg">
-                <h3 class="text-lg font-medium border-b pb-2">Current Order</h3>
-                <div class="py-4 min-h-[200px]">
-                    <p class="text-gray-400 italic">No items added yet...</p>
-                </div>
-                <button class="w-full bg-green-600 text-white py-3 rounded font-bold">PROCESS PAYMENT</button>
+            <div class="col-md-4 text-md-end">
+                <p class="mb-0"><strong>{{ now()->format('l, F d, Y') }}</strong></p>
             </div>
         </div>
     </div>
-</x-app-layout>
+
+    <!-- Stats Row -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="stat-box">
+                <div class="stat-number">₱45,250</div>
+                <div class="stat-label">Total Sales Today</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-box">
+                <div class="stat-number">127</div>
+                <div class="stat-label">Total Transactions</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-box">
+                <div class="stat-number">₱356.50</div>
+                <div class="stat-label">Average Transaction</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-box">
+                <div class="stat-number">8</div>
+                <div class="stat-label">Pending Orders</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="row">
+        <!-- Quick Actions -->
+        <div class="col-lg-4">
+            <div class="dashboard-card cashier">
+                <h5 class="card-title"><i class="fas fa-bolt me-2"></i>Quick Actions</h5>
+                <button class="btn btn-cafeease w-100 mb-2">
+                    <i class="fas fa-plus-circle me-2"></i>New Transaction
+                </button>
+                <button class="btn btn-outline-cafeease w-100 mb-2">
+                    <i class="fas fa-history me-2"></i>View History
+                </button>
+                <button class="btn btn-outline-cafeease w-100">
+                    <i class="fas fa-calculator me-2"></i>Daily Report
+                </button>
+            </div>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="col-lg-8">
+            <div class="dashboard-card cashier">
+                <h5 class="card-title"><i class="fas fa-list me-2"></i>Recent Transactions</h5>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Items</th>
+                                <th>Amount</th>
+                                <th>Payment</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2:45 PM</td>
+                                <td>2x Latte, 1x Pastry</td>
+                                <td>₱385.00</td>
+                                <td>Cash</td>
+                                <td><span class="badge bg-success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>2:38 PM</td>
+                                <td>1x Cappuccino</td>
+                                <td>₱150.00</td>
+                                <td>Card</td>
+                                <td><span class="badge bg-success">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>2:30 PM</td>
+                                <td>3x Americano, 2x Muffin</td>
+                                <td>₱620.00</td>
+                                <td>Cash</td>
+                                <td><span class="badge bg-success">Completed</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection

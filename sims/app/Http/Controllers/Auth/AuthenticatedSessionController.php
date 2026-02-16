@@ -6,7 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
 
 class AuthenticatedSessionController extends Controller
@@ -23,28 +22,21 @@ class AuthenticatedSessionController extends Controller
      * Handle an incoming authentication request.
      */
     public function store(LoginRequest $request): RedirectResponse
-{
-    $request->authenticate();
-    $request->session()->regenerate();
+    {
+        $request->authenticate();
 
-    $user = auth()->user();
+        $request->session()->regenerate();
 
-    // Redirect logic based on role
-    if ($user->role === 'manager') {
-        return redirect()->intended(route('manager.dashboard'));
-    } elseif ($user->role === 'barista') {
-        return redirect()->intended(route('barista.dashboard'));
+        // Redirect based on user role
+        return redirect()->route('dashboard');
     }
-
-    return redirect()->intended(route('cashier.dashboard'));
-}
 
     /**
      * Destroy an authenticated session.
      */
     public function destroy(Request $request): RedirectResponse
     {
-        Auth::guard('web')->logout();
+        auth()->logout();
 
         $request->session()->invalidate();
 
